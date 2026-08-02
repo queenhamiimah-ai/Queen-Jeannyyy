@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen ♡ Jeanyyyy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;overflow:hidden;font-family:Arial,sans-serif;
+  background:radial-gradient(circle at top,#243b72 0,#10152f 45%,#070916 100%);
+  color:white;display:flex;align-items:center;justify-content:center;
+}
+.stars,.hearts{position:fixed;inset:0;pointer-events:none}
+.stars{background-image:
+ radial-gradient(2px 2px at 10% 20%,#fff,transparent),
+ radial-gradient(1px 1px at 25% 70%,#fff,transparent),
+ radial-gradient(2px 2px at 70% 15%,#fff,transparent),
+ radial-gradient(1px 1px at 85% 60%,#fff,transparent),
+ radial-gradient(2px 2px at 55% 85%,#fff,transparent);
+ opacity:.7}
+.card{
+ width:min(92%,520px);padding:38px 28px;text-align:center;
+ background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+ border-radius:30px;backdrop-filter:blur(14px);
+ box-shadow:0 25px 80px rgba(0,0,0,.4);position:relative;z-index:2;
+ animation:pop .9s ease;
+}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.emoji{font-size:55px;animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.small{margin-top:12px;color:#cdd8ff;font-size:14px;letter-spacing:2px}
+h1{font-size:clamp(32px,9vw,54px);margin:14px 0 18px}
+.message{font-size:17px;line-height:1.7;color:#e8ecff}
+button{
+ border:0;border-radius:999px;padding:14px 25px;font-size:16px;font-weight:700;
+ cursor:pointer;transition:.2s; margin:8px;
+}
+.yes{background:#fff;color:#17234a}
+.no{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.25)}
+button:hover{transform:scale(1.06)}
+.music{margin-top:18px;font-size:13px;color:#cbd5ff}
+.music a{color:white;font-weight:bold}
+.hidden{display:none}
+.success h1{font-size:42px}
+.success .big{font-size:72px;margin:10px}
+.footer{margin-top:20px;font-size:12px;color:#aeb9e7}
+.heart{
+ position:absolute;font-size:20px;animation:rise 5s linear forwards;opacity:0;
+}
+@keyframes rise{0%{transform:translateY(20px) scale(.5);opacity:0}
+15%{opacity:1}100%{transform:translateY(-100vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="hearts" id="hearts"></div>
+
+<main class="card" id="mainCard">
+  <div class="emoji">💙</div>
+  <div class="small">A LITTLE SOMETHING FROM QUEEN</div>
+  <h1>Jeanyyyy...</h1>
+  <p class="message">
+    I don't really know how to say this without making it awkward,
+    so I'm just going to be honest. Somewhere along the way,
+    you became someone I genuinely care about — someone I want
+    to have around and someone who makes my days feel a little better
+    just by being there.
+    <br><br>
+    So I'm taking a little risk here... because sometimes the best
+    things start with one question.
+  </p>
+  <h2 style="margin:24px 0 12px">Will you be my girlfriend? 💙</h2>
+  <button class="yes" onclick="sayYes()">YESSS 💙</button>
+  <button class="no" id="noBtn" onclick="moveNo()">Not yet 😭</button>
+  <div class="music">
+    🎵 <a href="https://www.youtube.com/results?search_query=Bruno+Mars+Risk+It+All" target="_blank">
+    Play “Risk It All” by Bruno Mars
+    </a>
+  </div>
+  <div class="footer">Made with questionable amounts of courage by Queen ♡</div>
+</main>
+
+<main class="card success hidden" id="successCard">
+  <div class="big">🥹💙✨</div>
+  <div class="small">IT'S OFFICIAL</div>
+  <h1>JEANYYYYY SAID YESSS!</h1>
+  <p class="message">
+    Okayyy so I guess you're officially stuck with me now 😭💙
+    <br><br>
+    I don't know exactly where this takes us, but I'm really happy
+    it's something we get to figure out together.
+    Here's to us, to the random moments, the laughs, the memories,
+    and everything in between.
+    <br><br>
+    <b>Queen ♡ Jeanyyyy</b>
+  </p>
+  <div class="music">
+    🎵 <a href="https://www.youtube.com/results?search_query=Bruno+Mars+Risk+It+All" target="_blank">
+    Our song — Risk It All
+    </a>
+  </div>
+</main>
+
+<script>
+const noBtn=document.getElementById('noBtn');
+let tries=0;
+function moveNo(){
+  tries++;
+  if(tries>=4){
+    noBtn.textContent="Okay fine 😭";
+    noBtn.style.transform="scale(.9)";
+    return;
+  }
+  const x=(Math.random()*180)-90, y=(Math.random()*120)-60;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+function sayYes(){
+  document.getElementById('mainCard').classList.add('hidden');
+  document.getElementById('successCard').classList.remove('hidden');
+  for(let i=0;i<45;i++) setTimeout(makeHeart,i*70);
+}
+function makeHeart(){
+  const h=document.createElement('span');
+  h.className='heart';
+  h.textContent=['💙','💖','✨','💕'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.top=(90+Math.random()*15)+'vh';
+  h.style.fontSize=(16+Math.random()*25)+'px';
+  h.style.animationDuration=(3+Math.random()*3)+'s';
+  document.getElementById('hearts').appendChild(h);
+  setTimeout(()=>h.remove(),6500);
+}
+</script>
+</body>
+</html>
